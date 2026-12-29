@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Mega Theme Park Simulator</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; background: #000; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #app { position: fixed; inset: 0; }
+  #hud { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; gap: 6px; padding: 8px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; }
+  #hud b { display: block; font-size: 15px; }
+  #toast { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); background: rgba(0,0,0,.75); color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+  #toast.show { opacity: 1; }
+  #bar { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 8px; padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); background: rgba(0,0,0,.45); }
+  #bar button { flex: 1; padding: 14px 0; border: 0; border-radius: 12px; font-size: 15px; font-weight: 600; background: #fff; color: #222; }
+  #bar button.active { background: #ffd34d; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="hud">
+  <div>Uang<b id="money">-</b></div>
+  <div>Pengunjung<b id="visitors">0</b></div>
+  <div>Trip<b id="trips">0</b></div>
+  <div>FPS<b id="fps">-</b></div>
+</div>
+<div id="toast"></div>
+<div id="bar">
+  <button id="btnPlace" class="active">Pasang Pohon (Rp 20.000)</button>
+  <button id="btnRemove">Hapus (+Rp 10.000)</button>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
